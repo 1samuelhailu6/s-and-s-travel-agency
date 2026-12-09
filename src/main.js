@@ -1,5 +1,5 @@
 import './styles.css';
-import { destinations, homeServices, airlines, business as biz } from './data.js';
+import { destinations, homeServices, business as biz } from './data.js';
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -212,16 +212,6 @@ function renderServices() {
   grid.innerHTML = `<div class="svc-track">${[...homeServices, ...homeServices].map(card).join('')}</div>`;
 }
 
-/* ---------- airlines: single-line looping marquee (logo chip per airline) ---------- */
-function renderAirlines() {
-  const t = $('#airline-track');
-  if (!t) return;
-  const span = (a) => `<span><i class="al-logo" aria-hidden="true">✈</i> ${a}</span>`;
-  // two identical halves (each repeats the short list) so -50% loops seamlessly
-  const half = [...airlines, ...airlines, ...airlines].map(span).join('');
-  t.innerHTML = half + half;
-}
-
 /* ---------- scroll reveal ---------- */
 function initReveal() {
   const els = $$('.reveal');
@@ -250,6 +240,5 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPhoneFloat();
   initHeroRotator();
   renderServices();
-  renderAirlines();
   initReveal();
 });

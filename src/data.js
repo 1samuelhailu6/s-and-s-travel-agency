@@ -166,14 +166,6 @@ export const homeServices = [
   },
 ];
 
-export const airlines = [
-  'Ethiopian Airlines',
-  'Emirates',
-  'Qatar Airways',
-  'Turkish Airlines',
-  'flydubai',
-];
-
 export const business = {
   name: 'S&S Travel Agency',
   slogan: 'Your connection to your favorite destination.',

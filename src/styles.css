@@ -357,11 +357,6 @@ p { margin: 0; }
   .hero h1.hero-name { white-space: normal; font-size: clamp(2rem, 9vw, 2.6rem); }
 }
 
-/* ---------- airlines: single-line looping marquee ---------- */
-.marquee { border-block: 1px solid var(--border); background: var(--bg-2); padding: 1.05rem 0; overflow: hidden; }
-.marquee-track { display: flex; width: max-content; align-items: center; gap: clamp(2rem, 5vw, 3.5rem); color: var(--text-soft); font-family: var(--font-display); font-weight: 500; font-size: 1.02rem; white-space: nowrap; animation: scrollx 32s linear infinite; }
-.marquee-track span { display: inline-flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
-.marquee-track .al-logo { font-style: normal; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-size: 0.85rem; flex: 0 0 26px; }
 @keyframes scrollx { to { transform: translateX(-50%); } }
 
 /* ---------- services showcase (GPU transform marquee) ---------- */
