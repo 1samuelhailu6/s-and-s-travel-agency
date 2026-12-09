@@ -124,11 +124,7 @@ function renderFooter() {
   host.className = 'site-footer';
   host.innerHTML = `
     <div class="container footer-grid3">
-      <a class="brand" href="#home">
-        <img class="brand-logo" src="/assets/logo.jpg" alt="" width="38" height="38">
-        <span>S&amp;S Travel<small>Addis Ababa</small></span>
-      </a>
-      <p class="footer-copy">© ${new Date().getFullYear()} S&amp;S Travel Agency · Addis Ababa, Ethiopia</p>
+      <p class="footer-copy">© ${new Date().getFullYear()} S&amp;S Travel Agency · Ethiopia</p>
       <div class="socials">
         <a href="${biz.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${I.tiktok}</a>
         <a href="tel:${biz.phonePrimary.tel}" aria-label="Call">${I.phone}</a>
