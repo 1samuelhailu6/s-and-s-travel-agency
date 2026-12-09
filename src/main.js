@@ -265,13 +265,14 @@ function initScroller() {
   if (!reduceMotion) requestAnimationFrame(tick);
 }
 
-/* ---------- airlines row (static, with a logo-emoji per airline) ---------- */
+/* ---------- airlines: single-line looping marquee (logo chip per airline) ---------- */
 function renderAirlines() {
   const t = $('#airline-track');
   if (!t) return;
-  t.innerHTML = airlines
-    .map((a) => `<span><i class="al-logo" aria-hidden="true">✈</i> ${a}</span>`)
-    .join('');
+  const span = (a) => `<span><i class="al-logo" aria-hidden="true">✈</i> ${a}</span>`;
+  // two identical halves (each repeats the short list) so -50% loops seamlessly
+  const half = [...airlines, ...airlines, ...airlines].map(span).join('');
+  t.innerHTML = half + half;
 }
 
 /* ---------- scroll reveal ---------- */
