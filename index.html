@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S&amp;S Travel Agent — Your Connection to Your Favorite Destination | Addis Ababa</title>
-  <meta name="description" content="S&S Travel Agent in Addis Ababa books affordable international & domestic flight tickets, visas, hotels and tour packages. Rated 5.0★ on Google. Call 091 579 7717." />
+  <title>S&amp;S Travel Agency · Your Connection to Your Favorite Destination | Addis Ababa</title>
+  <meta name="description" content="S&S Travel Agency in Addis Ababa books affordable international & domestic flight tickets, visas, hotels, Mecca & Israel pilgrimage and business travel. Rated 5.0★ on Google. Call 091 579 7717." />
   <meta name="theme-color" content="#0d0618" />
   <link rel="icon" href="/assets/logo.jpg" />
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
@@ -15,91 +15,68 @@
   <header id="site-header"></header>
 
   <!-- ============ HERO ============ -->
-  <section class="hero">
-    <canvas id="hero-stars" class="hero-stars" aria-hidden="true"></canvas>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container hero-grid">
+  <section class="hero" id="home">
+    <div class="hero-bg" id="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
       <div class="hero-copy">
-        <span class="eyebrow">Addis Ababa · Airline Ticket Agency</span>
-        <h1>Your connection to your <span class="grad-text">favorite destination</span></h1>
-        <p class="lead">From Addis Ababa to the world's great cities — S&amp;S Travel Agent finds you the best fares, handles the paperwork, and gets you on your way.</p>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="contact.html">Plan my trip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="tel:+251915797717">Call 091 579 7717</a>
-        </div>
+        <h1 class="hero-name"><span class="grad-text">S&amp;S Travel Agency</span></h1>
+        <p class="hero-slogan">Your connection to your favorite destination.</p>
+        <p class="lead">From Addis Ababa to the world's great cities, we find you the best fares, handle the paperwork, and get you on your way.</p>
         <div class="hero-trust">
           <span class="stars">★★★★★</span>
-          <span><strong>5.0</strong> · 9 Google reviews</span>
+          <span><strong>5.0</strong> rating</span>
           <span>•</span>
-          <span>30+ destinations worldwide</span>
+          <span>All destinations worldwide</span>
         </div>
       </div>
 
-      <div class="hero-map" aria-hidden="true">
-        <svg viewBox="0 0 480 480" role="img" aria-label="Flight routes from Addis Ababa to world destinations">
-          <defs>
-            <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#f5b841"/>
-              <stop offset="0.5" stop-color="#d84fe6"/>
-              <stop offset="1" stop-color="#8b2fc9"/>
-            </linearGradient>
-            <radialGradient id="hubGlow">
-              <stop offset="0" stop-color="rgba(216,79,230,0.5)"/>
-              <stop offset="1" stop-color="rgba(216,79,230,0)"/>
-            </radialGradient>
-          </defs>
-
-          <!-- faint orbit rings -->
-          <circle cx="240" cy="250" r="150" fill="none" stroke="rgba(199,125,255,0.14)"/>
-          <circle cx="240" cy="250" r="110" fill="none" stroke="rgba(199,125,255,0.10)"/>
-
-          <!-- routes -->
-          <path class="route-line" d="M240 250 Q130 150 95 120"/>
-          <path class="route-line" d="M240 250 Q190 150 210 70"/>
-          <path class="route-line" d="M240 250 Q160 290 110 300"/>
-          <path class="route-line" d="M240 250 Q330 170 380 150"/>
-          <path class="route-line" d="M240 250 Q350 250 420 300"/>
-          <path class="route-line" d="M240 250 Q160 340 120 400"/>
-
-          <!-- hub (Addis) -->
-          <circle cx="240" cy="250" r="54" fill="url(#hubGlow)"/>
-          <circle class="route-city-ring" cx="240" cy="250" r="12"/>
-          <circle cx="240" cy="250" r="6" fill="#fff"/>
-          <text class="route-label" x="240" y="288" text-anchor="middle" style="fill:#f5b841">Addis Ababa</text>
-
-          <!-- destination nodes -->
-          <g>
-            <circle class="route-city-ring" cx="95" cy="120" r="6"/><circle class="route-city" cx="95" cy="120" r="3"/>
-            <text class="route-label" x="95" y="105" text-anchor="middle">Paris</text>
-          </g>
-          <g>
-            <circle class="route-city-ring" cx="210" cy="70" r="6"/><circle class="route-city" cx="210" cy="70" r="3"/>
-            <text class="route-label" x="210" y="55" text-anchor="middle">London</text>
-          </g>
-          <g>
-            <circle class="route-city-ring" cx="110" cy="300" r="6"/><circle class="route-city" cx="110" cy="300" r="3"/>
-            <text class="route-label" x="110" y="322" text-anchor="middle">Rome</text>
-          </g>
-          <g>
-            <circle class="route-city-ring" cx="380" cy="150" r="6"/><circle class="route-city" cx="380" cy="150" r="3"/>
-            <text class="route-label" x="380" y="135" text-anchor="middle">Dubai</text>
-          </g>
-          <g>
-            <circle class="route-city-ring" cx="420" cy="300" r="6"/><circle class="route-city" cx="420" cy="300" r="3"/>
-            <text class="route-label" x="420" y="322" text-anchor="middle">Tokyo</text>
-          </g>
-          <g>
-            <circle class="route-city-ring" cx="120" cy="400" r="6"/><circle class="route-city" cx="120" cy="400" r="3"/>
-            <text class="route-label" x="120" y="422" text-anchor="middle">New York</text>
-          </g>
-
-          <!-- plane glyphs -->
-          <path class="plane-glyph" d="M300 195 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(20 305 198)"/>
-          <path class="plane-glyph" d="M165 330 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(-25 170 333)"/>
-        </svg>
+      <div class="hero-dest-label" id="hero-dest-label" aria-hidden="true">
+        <span class="hdl-city">Paris</span>
+        <span class="hdl-country">France</span>
       </div>
+
+      <svg class="hero-constellation" viewBox="0 0 480 480" role="img" aria-label="Flight routes from Addis Ababa to world destinations">
+        <defs>
+          <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f5b841"/>
+            <stop offset="0.5" stop-color="#d84fe6"/>
+            <stop offset="1" stop-color="#8b2fc9"/>
+          </linearGradient>
+          <radialGradient id="hubGlow">
+            <stop offset="0" stop-color="rgba(216,79,230,0.5)"/>
+            <stop offset="1" stop-color="rgba(216,79,230,0)"/>
+          </radialGradient>
+        </defs>
+        <circle cx="240" cy="250" r="195" fill="none" stroke="rgba(199,125,255,0.12)"/>
+        <circle cx="240" cy="250" r="140" fill="none" stroke="rgba(199,125,255,0.10)"/>
+        <path class="route-line" d="M240 250 L180 62"/>
+        <path class="route-line" d="M240 250 L80 140"/>
+        <path class="route-line" d="M240 250 L62 280"/>
+        <path class="route-line" d="M240 250 L110 405"/>
+        <path class="route-line" d="M240 250 L245 445"/>
+        <path class="route-line" d="M240 250 L380 395"/>
+        <path class="route-line" d="M240 250 L420 250"/>
+        <path class="route-line" d="M240 250 L400 120"/>
+        <path class="route-line" d="M240 250 L255 60"/>
+        <circle cx="240" cy="250" r="54" fill="url(#hubGlow)"/>
+        <circle class="route-city-ring" cx="240" cy="250" r="12"/>
+        <circle cx="240" cy="250" r="6" fill="#fff"/>
+        <text class="route-label hub-label" x="240" y="285" text-anchor="middle">Addis Ababa</text>
+        <g class="node" data-city="London"><circle class="route-city-ring" cx="180" cy="62" r="6"/><circle class="route-city" cx="180" cy="62" r="3"/><text class="route-label" x="180" y="48" text-anchor="middle">London</text></g>
+        <g class="node" data-city="Paris"><circle class="route-city-ring" cx="80" cy="140" r="6"/><circle class="route-city" cx="80" cy="140" r="3"/><text class="route-label" x="80" y="126" text-anchor="middle">Paris</text></g>
+        <g class="node" data-city="Rome"><circle class="route-city-ring" cx="62" cy="280" r="6"/><circle class="route-city" cx="62" cy="280" r="3"/><text class="route-label" x="62" y="266" text-anchor="middle">Rome</text></g>
+        <g class="node" data-city="New York"><circle class="route-city-ring" cx="110" cy="405" r="6"/><circle class="route-city" cx="110" cy="405" r="3"/><text class="route-label" x="110" y="427" text-anchor="middle">New York</text></g>
+        <g class="node" data-city="Jerusalem"><circle class="route-city-ring" cx="245" cy="445" r="6"/><circle class="route-city" cx="245" cy="445" r="3"/><text class="route-label" x="245" y="467" text-anchor="middle">Jerusalem</text></g>
+        <g class="node" data-city="Mecca"><circle class="route-city-ring" cx="380" cy="395" r="6"/><circle class="route-city" cx="380" cy="395" r="3"/><text class="route-label" x="380" y="417" text-anchor="middle">Mecca</text></g>
+        <g class="node" data-city="Dubai"><circle class="route-city-ring" cx="420" cy="250" r="6"/><circle class="route-city" cx="420" cy="250" r="3"/><text class="route-label" x="420" y="236" text-anchor="middle">Dubai</text></g>
+        <g class="node" data-city="Shanghai"><circle class="route-city-ring" cx="400" cy="120" r="6"/><circle class="route-city" cx="400" cy="120" r="3"/><text class="route-label" x="400" y="106" text-anchor="middle">Shanghai</text></g>
+        <g class="node" data-city="Tokyo"><circle class="route-city-ring" cx="255" cy="60" r="6"/><circle class="route-city" cx="255" cy="60" r="3"/><text class="route-label" x="255" y="46" text-anchor="middle">Tokyo</text></g>
+        <path class="plane-glyph" d="M315 180 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(30 320 183)"/>
+        <path class="plane-glyph" d="M150 330 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(-35 155 333)"/>
+      </svg>
     </div>
-    <div class="scroll-cue"><span class="mouse"></span>Scroll</div>
   </section>
 
   <!-- ============ AIRLINES MARQUEE ============ -->
@@ -107,79 +84,72 @@
     <div class="marquee-track" id="airline-track"></div>
   </div>
 
-  <!-- ============ DESTINATIONS ============ -->
-  <section class="section" id="destinations">
+  <!-- ============ SERVICES : auto-rotating showcase ============ -->
+  <section class="section section-anchor" id="services" style="background:var(--bg-2);border-block:1px solid var(--border)">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">Where to next</span>
-        <h2 class="reveal d1">Big cities, booked the easy way</h2>
-        <p class="lead reveal d2">Hover a card and lean in. These are the destinations our travelers love most — and we book routes far beyond them.</p>
-      </div>
-      <div class="dest-grid" id="destinations-grid"></div>
-      <div class="more-dest" id="more-destinations"></div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES PREVIEW ============ -->
-  <section class="section" style="background:var(--bg-2);border-block:1px solid var(--border)">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow reveal">What we do</span>
-        <h2 class="reveal d1">Everything your journey needs</h2>
-        <p class="lead reveal d2">One agency for tickets, visas, hotels and the planning in between.</p>
-      </div>
-      <div class="svc-grid" id="services-grid-home"></div>
-      <div class="reveal d2" style="margin-top:2rem">
-        <a class="btn btn-ghost" href="services.html">See all services <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ WHY US ============ -->
-  <section class="section">
-    <div class="container feature-grid">
-      <div>
-        <span class="eyebrow reveal">Why travelers choose S&amp;S</span>
-        <h2 class="reveal d1" style="margin-top:1rem">A trusted name on Somale Tera</h2>
-        <p class="lead reveal d2" style="margin-top:1rem">We are a small, dedicated team that treats every booking like our own trip. Reviewers consistently praise our affordable prices and genuinely helpful service.</p>
-        <div class="why-list">
-          <div class="why-item reveal d2"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Honestly affordable fares</h4><p>We search the options and share the best price we can find — no surprises.</p></div></div>
-          <div class="why-item reveal d3"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Helpful, human service</h4><p>Real people who answer your questions before, during and after you travel.</p></div></div>
-          <div class="why-item reveal d4"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20 6 9 17l-5-5"/></svg></span><div><h4>Everything in one place</h4><p>Tickets, changes, visas, hotels and tours handled by one team you can visit.</p></div></div>
+      <div class="section-head svc-head">
+        <div>
+          <span class="eyebrow reveal">What we do</span>
+          <h2 class="reveal d1">Everything your journey needs</h2>
         </div>
-      </div>
-      <div class="feature-visual reveal d2" data-tilt>
-        <img src="/assets/office-1.jpg" alt="Inside the S&S Travel Agent office in Addis Ababa" loading="lazy" />
-        <div class="feature-badge">
-          <strong class="grad-text">5.0★</strong>
-          <span>Rated on Google · 9 reviews</span>
+        <div class="scroller-arrows reveal d2">
+          <button class="scroller-arrow" id="svc-prev" aria-label="Previous service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="scroller-arrow" id="svc-next" aria-label="Next service"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         </div>
       </div>
     </div>
+    <div class="svc-scroller" id="services-scroller"></div>
   </section>
 
-  <!-- ============ STATS ============ -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="stat-row">
-        <div class="stat reveal"><b>5.0★</b><span>Google rating</span></div>
-        <div class="stat reveal d1"><b>30+</b><span>Destinations served</span></div>
-        <div class="stat reveal d2"><b>6 days</b><span>Open Mon–Sat</span></div>
-        <div class="stat reveal d3"><b>1-to-1</b><span>Personal service</span></div>
+  <!-- ============ ABOUT (two-photo background) ============ -->
+  <section class="whyus section-anchor" id="about">
+    <div class="whyus-bg" aria-hidden="true">
+      <img src="/assets/office-1.jpg" alt="" loading="lazy" />
+      <img src="/assets/office-4.jpg" alt="" loading="lazy" />
+    </div>
+    <div class="whyus-scrim" aria-hidden="true"></div>
+    <div class="container whyus-inner">
+      <div class="whyus-copy">
+        <span class="eyebrow reveal">About us</span>
+        <h2 class="reveal d1">Your neighborhood travel experts in Addis</h2>
+        <p class="lead reveal d2">We built S&amp;S Travel Agency around one idea: booking a trip shouldn't be stressful or overpriced. Walk in, tell us where you'd like to go, and we take it from there, searching fares, sorting the paperwork and keeping you updated at every step.</p>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
-  <section class="section" style="padding-top:0">
-    <div class="container">
-      <div class="cta-band reveal">
-        <span class="eyebrow" style="color:rgba(255,255,255,0.85);justify-content:center">Ready when you are</span>
-        <h2>Let's get you on your way</h2>
-        <p>Message us on WhatsApp or drop by the office on Somale Tera. Tell us where you want to go — we'll handle the rest.</p>
-        <div class="cta-actions">
-          <a class="btn btn-wa" href="https://wa.me/251915797717?text=Hello%20S%26S%20Travel%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">Chat on WhatsApp</a>
-          <a class="btn btn-ghost" href="contact.html">Request a quote</a>
+  <!-- ============ CONTACT (image + gradient, map one side) ============ -->
+  <section class="section-anchor contact-sec" id="contact">
+    <img class="contact-bg" src="/assets/office-3.jpg" alt="" aria-hidden="true" loading="lazy" />
+    <div class="contact-scrim" aria-hidden="true"></div>
+    <div class="container contact-inner">
+      <div class="section-head">
+        <span class="eyebrow reveal">Get in touch</span>
+        <h2 class="reveal d1">Let's plan your next trip</h2>
+        <p class="lead reveal d2">Call, message or visit, whichever suits you. We're here to help you get on your way.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <a class="c-item link reveal" href="tel:+251915797717">
+            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
+            <div><h4>Call us</h4><p>091 579 7717 · 093 054 0573</p></div>
+          </a>
+          <a class="c-item link reveal d1" href="https://wa.me/251915797717?text=Hello%20S%26S%20Travel%21" target="_blank" rel="noopener">
+            <span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></span>
+            <div><h4>WhatsApp</h4><p>+251 91 579 7717</p></div>
+          </a>
+          <a class="c-item link reveal d2" href="https://maps.app.goo.gl/4LyokebqoShu1Pkf8" target="_blank" rel="noopener">
+            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <div><h4>Visit us</h4><p>Nudo Building, Somale Tera, 2nd floor No. 209, Addis Ababa</p></div>
+          </a>
+          <div class="c-item reveal d3">
+            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><h4>Open hours</h4><p>Monday to Sunday · 8:00 AM to 7:00 PM</p></div>
+          </div>
+        </div>
+
+        <div class="map-embed reveal d1">
+          <iframe src="https://www.google.com/maps?q=S%26S+Travel,+Nudo+Building,+Somale+Tera,+Addis+Ababa&output=embed" title="Map to S&S Travel Agency, Somale Tera, Addis Ababa" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </div>
