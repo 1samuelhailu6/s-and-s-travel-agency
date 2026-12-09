@@ -124,22 +124,15 @@ function renderFooter() {
   host.className = 'site-footer';
   host.innerHTML = `
     <div class="container footer-grid3">
-      <div class="footer-left">
-        <a class="brand" href="#home">
-          <img class="brand-logo" src="/assets/logo.jpg" alt="" width="42" height="42">
-          <span>S&amp;S Travel<small>Addis Ababa</small></span>
-        </a>
-        <p class="footer-slogan">${biz.slogan}</p>
-        <div class="socials">
-          <a href="${biz.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${I.tiktok}</a>
-          <a href="tel:${biz.phonePrimary.tel}" aria-label="Call">${I.phone}</a>
-          <a href="https://t.me/${biz.whatsapp}" target="_blank" rel="noopener" aria-label="Telegram">${I.telegram}</a>
-        </div>
-      </div>
+      <a class="brand" href="#home">
+        <img class="brand-logo" src="/assets/logo.jpg" alt="" width="38" height="38">
+        <span>S&amp;S Travel<small>Addis Ababa</small></span>
+      </a>
       <p class="footer-copy">© ${new Date().getFullYear()} S&amp;S Travel Agency · Addis Ababa, Ethiopia</p>
-      <div class="footer-right">
-        <a href="${biz.mapsDirections}" target="_blank" rel="noopener">${biz.address}</a>
-        <a href="tel:${biz.phonePrimary.tel}">${biz.phonePrimary.display}</a> · <a href="tel:${biz.phoneSecondary.tel}">${biz.phoneSecondary.display}</a>
+      <div class="socials">
+        <a href="${biz.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${I.tiktok}</a>
+        <a href="tel:${biz.phonePrimary.tel}" aria-label="Call">${I.phone}</a>
+        <a href="https://t.me/+${biz.whatsapp}" target="_blank" rel="noopener" aria-label="Telegram">${I.telegram}</a>
       </div>
     </div>`;
 }
@@ -197,80 +190,88 @@ function initHeroRotator() {
   }, 3000);
 }
 
-/* ---------- services: image-backed auto-rotating showcase (no icons) ---------- */
+/* ---------- services: image-backed, continuous-loop showcase (no icons) ---------- */
 function renderServices() {
   const grid = $('#services-scroller');
   if (!grid) return;
-  grid.innerHTML = homeServices
-    .map(
-      (s, i) => `
+  const card = (s, i) => `
       <article class="svc-flow svc-slide">
         <img class="svc-flow-img" src="${s.img}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"
              onerror="this.style.display='none'">
-        <span class="svc-flow-no">${String(i + 1).padStart(2, '0')}</span>
+        <span class="svc-flow-no">${String((i % homeServices.length) + 1).padStart(2, '0')}</span>
         <div class="svc-flow-body">
           <div class="svc-flow-text">
             <h3>${s.title}</h3>
             <p>${s.desc}</p>
           </div>
         </div>
-      </article>`
-    )
-    .join('');
+      </article>`;
+  // rendered twice so the auto-scroll can loop seamlessly
+  grid.innerHTML = [...homeServices, ...homeServices].map(card).join('');
 }
 
-/* ---------- services scroller: interactive + auto-rotating ---------- */
+/* ---------- services scroller: continuous loop + reacts to interaction ---------- */
 function initScroller() {
   const track = $('#services-scroller');
   if (!track) return;
+
+  const half = () => track.scrollWidth / 2; // one full set (content is duplicated)
+  // keep scrollLeft within the first copy so the loop is seamless either direction
+  const wrap = () => {
+    const h = half();
+    if (h <= 0) return;
+    if (track.scrollLeft >= h) track.scrollLeft -= h;
+    else if (track.scrollLeft < 0) track.scrollLeft += h;
+  };
+
+  const SPEED = 0.6; // px/frame, ~36px/s — a calm, normal pace
+  let paused = false;
+  let resumeTimer = null;
+  const pause = () => { paused = true; clearTimeout(resumeTimer); };
+  const resume = (delay = 1200) => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { paused = false; }, delay);
+  };
+
+  const tick = () => {
+    if (!paused) {
+      track.scrollLeft += SPEED;
+      wrap();
+    }
+    requestAnimationFrame(tick);
+  };
+
+  // arrows nudge by one card and briefly pause
   const step = () => {
     const card = track.querySelector('.svc-slide');
     const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
     return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
   };
-  const go = (dir) => {
-    const max = track.scrollWidth - track.clientWidth - 4;
-    let target = track.scrollLeft + dir * step();
-    if (dir > 0 && track.scrollLeft >= max - 2) target = 0; // loop to start
-    else if (dir < 0 && track.scrollLeft <= 2) target = max; // loop to end
-    track.scrollTo({ left: target, behavior: 'smooth' });
-  };
-
-  let timer = null;
-  const start = () => {
-    if (reduceMotion) return;
-    timer = setInterval(() => go(1), 3800);
-  };
-  const stop = () => clearInterval(timer);
-  const bump = () => {
-    stop();
-    start();
-  };
-
+  const nudge = (dir) => { pause(); track.scrollBy({ left: dir * step(), behavior: 'smooth' }); resume(1600); };
   const prev = $('#svc-prev');
   const next = $('#svc-next');
-  if (prev) prev.addEventListener('click', () => { go(-1); bump(); });
-  if (next) next.addEventListener('click', () => { go(1); bump(); });
+  if (prev) prev.addEventListener('click', () => nudge(-1));
+  if (next) next.addEventListener('click', () => nudge(1));
 
-  // pause while the user is interacting, resume after
-  track.addEventListener('pointerenter', stop);
-  track.addEventListener('pointerleave', start);
-  track.addEventListener('pointerdown', stop);
-  track.addEventListener('touchstart', stop, { passive: true });
-  track.addEventListener('touchend', bump, { passive: true });
+  // react to the user: pause on hover/touch, pause briefly on manual scroll/wheel
+  track.addEventListener('pointerenter', pause);
+  track.addEventListener('pointerleave', () => resume(300));
+  track.addEventListener('pointerdown', pause);
+  track.addEventListener('wheel', () => { pause(); resume(1400); }, { passive: true });
+  track.addEventListener('touchstart', pause, { passive: true });
+  track.addEventListener('touchend', () => resume(1400), { passive: true });
+  track.addEventListener('scroll', wrap, { passive: true });
 
-  start();
+  if (!reduceMotion) requestAnimationFrame(tick);
 }
 
-/* ---------- airlines marquee ---------- */
+/* ---------- airlines row (static, with a logo-emoji per airline) ---------- */
 function renderAirlines() {
   const t = $('#airline-track');
   if (!t) return;
-  // Two identical halves (each repeats the list enough to exceed the viewport),
-  // so the -50% keyframe loops seamlessly with no visible end/gap.
-  const half = [...airlines, ...airlines, ...airlines];
-  const items = [...half, ...half].map((a) => `<span>${a}</span>`).join('');
-  t.innerHTML = items;
+  t.innerHTML = airlines
+    .map((a) => `<span><i class="al-logo" aria-hidden="true">✈</i> ${a}</span>`)
+    .join('');
 }
 
 /* ---------- scroll reveal ---------- */

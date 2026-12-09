@@ -37,7 +37,7 @@
         <span class="hdl-country">France</span>
       </div>
 
-      <svg class="hero-constellation" viewBox="0 0 480 480" role="img" aria-label="Flight routes from Addis Ababa to world destinations">
+      <svg class="hero-constellation" viewBox="0 0 480 380" role="img" aria-label="Flight routes from Addis Ababa to world destinations">
         <defs>
           <linearGradient id="routeGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" stop-color="#f5b841"/>
@@ -49,32 +49,31 @@
             <stop offset="1" stop-color="rgba(216,79,230,0)"/>
           </radialGradient>
         </defs>
-        <circle cx="240" cy="250" r="195" fill="none" stroke="rgba(199,125,255,0.12)"/>
-        <circle cx="240" cy="250" r="140" fill="none" stroke="rgba(199,125,255,0.10)"/>
-        <path class="route-line" d="M240 250 L180 62"/>
-        <path class="route-line" d="M240 250 L80 140"/>
-        <path class="route-line" d="M240 250 L62 280"/>
-        <path class="route-line" d="M240 250 L110 405"/>
-        <path class="route-line" d="M240 250 L245 445"/>
-        <path class="route-line" d="M240 250 L380 395"/>
-        <path class="route-line" d="M240 250 L420 250"/>
-        <path class="route-line" d="M240 250 L400 120"/>
-        <path class="route-line" d="M240 250 L255 60"/>
-        <circle cx="240" cy="250" r="54" fill="url(#hubGlow)"/>
-        <circle class="route-city-ring" cx="240" cy="250" r="12"/>
-        <circle cx="240" cy="250" r="6" fill="#fff"/>
-        <text class="route-label hub-label" x="240" y="285" text-anchor="middle">Addis Ababa</text>
-        <g class="node" data-city="London"><circle class="route-city-ring" cx="180" cy="62" r="6"/><circle class="route-city" cx="180" cy="62" r="3"/><text class="route-label" x="180" y="48" text-anchor="middle">London</text></g>
-        <g class="node" data-city="Paris"><circle class="route-city-ring" cx="80" cy="140" r="6"/><circle class="route-city" cx="80" cy="140" r="3"/><text class="route-label" x="80" y="126" text-anchor="middle">Paris</text></g>
-        <g class="node" data-city="Rome"><circle class="route-city-ring" cx="62" cy="280" r="6"/><circle class="route-city" cx="62" cy="280" r="3"/><text class="route-label" x="62" y="266" text-anchor="middle">Rome</text></g>
-        <g class="node" data-city="New York"><circle class="route-city-ring" cx="110" cy="405" r="6"/><circle class="route-city" cx="110" cy="405" r="3"/><text class="route-label" x="110" y="427" text-anchor="middle">New York</text></g>
-        <g class="node" data-city="Jerusalem"><circle class="route-city-ring" cx="245" cy="445" r="6"/><circle class="route-city" cx="245" cy="445" r="3"/><text class="route-label" x="245" y="467" text-anchor="middle">Jerusalem</text></g>
-        <g class="node" data-city="Mecca"><circle class="route-city-ring" cx="380" cy="395" r="6"/><circle class="route-city" cx="380" cy="395" r="3"/><text class="route-label" x="380" y="417" text-anchor="middle">Mecca</text></g>
-        <g class="node" data-city="Dubai"><circle class="route-city-ring" cx="420" cy="250" r="6"/><circle class="route-city" cx="420" cy="250" r="3"/><text class="route-label" x="420" y="236" text-anchor="middle">Dubai</text></g>
-        <g class="node" data-city="Shanghai"><circle class="route-city-ring" cx="400" cy="120" r="6"/><circle class="route-city" cx="400" cy="120" r="3"/><text class="route-label" x="400" y="106" text-anchor="middle">Shanghai</text></g>
-        <g class="node" data-city="Tokyo"><circle class="route-city-ring" cx="255" cy="60" r="6"/><circle class="route-city" cx="255" cy="60" r="3"/><text class="route-label" x="255" y="46" text-anchor="middle">Tokyo</text></g>
-        <path class="plane-glyph" d="M315 180 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(30 320 183)"/>
-        <path class="plane-glyph" d="M150 330 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(-35 155 333)"/>
+        <!-- real-world bearings & distances from Addis Ababa (all destinations lie north) -->
+        <path class="route-line" d="M240 320 Q179 237 87 191"/>
+        <path class="route-line" d="M240 320 Q237 261 208 210"/>
+        <path class="route-line" d="M240 320 Q229 262 194 216"/>
+        <path class="route-line" d="M240 320 Q220 272 180 238"/>
+        <path class="route-line" d="M240 320 Q245 277 230 236"/>
+        <path class="route-line" d="M240 320 Q253 287 249 251"/>
+        <path class="route-line" d="M240 320 Q277 298 299 261"/>
+        <path class="route-line" d="M240 320 Q321 301 384 247"/>
+        <path class="route-line" d="M240 320 Q327 286 389 216"/>
+        <circle cx="240" cy="320" r="54" fill="url(#hubGlow)"/>
+        <circle class="route-city-ring" cx="240" cy="320" r="12"/>
+        <circle cx="240" cy="320" r="6" fill="#fff"/>
+        <text class="route-label hub-label" x="240" y="347" text-anchor="middle">Addis Ababa</text>
+        <g class="node" data-city="New York"><circle class="route-city-ring" cx="87" cy="191" r="6"/><circle class="route-city" cx="87" cy="191" r="3"/><text class="route-label" x="87" y="177" text-anchor="middle">New York</text></g>
+        <g class="node" data-city="London"><circle class="route-city-ring" cx="208" cy="210" r="6"/><circle class="route-city" cx="208" cy="210" r="3"/><text class="route-label" x="211" y="198" text-anchor="start">London</text></g>
+        <g class="node" data-city="Paris"><circle class="route-city-ring" cx="194" cy="216" r="6"/><circle class="route-city" cx="194" cy="216" r="3"/><text class="route-label" x="187" y="230" text-anchor="end">Paris</text></g>
+        <g class="node" data-city="Rome"><circle class="route-city-ring" cx="180" cy="238" r="6"/><circle class="route-city" cx="180" cy="238" r="3"/><text class="route-label" x="172" y="252" text-anchor="end">Rome</text></g>
+        <g class="node" data-city="Jerusalem"><circle class="route-city-ring" cx="230" cy="236" r="6"/><circle class="route-city" cx="230" cy="236" r="3"/><text class="route-label" x="230" y="223" text-anchor="middle">Jerusalem</text></g>
+        <g class="node" data-city="Mecca"><circle class="route-city-ring" cx="249" cy="251" r="6"/><circle class="route-city" cx="249" cy="251" r="3"/><text class="route-label" x="256" y="266" text-anchor="start">Mecca</text></g>
+        <g class="node" data-city="Dubai"><circle class="route-city-ring" cx="299" cy="261" r="6"/><circle class="route-city" cx="299" cy="261" r="3"/><text class="route-label" x="306" y="258" text-anchor="start">Dubai</text></g>
+        <g class="node" data-city="Shanghai"><circle class="route-city-ring" cx="384" cy="247" r="6"/><circle class="route-city" cx="384" cy="247" r="3"/><text class="route-label" x="384" y="233" text-anchor="middle">Shanghai</text></g>
+        <g class="node" data-city="Tokyo"><circle class="route-city-ring" cx="389" cy="216" r="6"/><circle class="route-city" cx="389" cy="216" r="3"/><text class="route-label" x="389" y="202" text-anchor="middle">Tokyo</text></g>
+        <path class="plane-glyph" d="M300 270 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(42 305 273)"/>
+        <path class="plane-glyph" d="M150 255 l10 -4 -3 7 7 3 -11 4 z" transform="rotate(-30 155 258)"/>
       </svg>
     </div>
   </section>
@@ -130,22 +129,22 @@
 
       <div class="contact-grid">
         <div class="contact-info">
-          <a class="c-item link reveal" href="tel:+251915797717">
-            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
-            <div><h4>Call us</h4><p>091 579 7717 · 093 054 0573</p></div>
-          </a>
-          <a class="c-item link reveal d1" href="https://wa.me/251915797717?text=Hello%20S%26S%20Travel%21" target="_blank" rel="noopener">
-            <span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></span>
-            <div><h4>WhatsApp</h4><p>+251 91 579 7717</p></div>
-          </a>
-          <a class="c-item link reveal d2" href="https://maps.app.goo.gl/4LyokebqoShu1Pkf8" target="_blank" rel="noopener">
-            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <div><h4>Visit us</h4><p>Nudo Building, Somale Tera, 2nd floor No. 209, Addis Ababa</p></div>
-          </a>
-          <div class="c-item reveal d3">
-            <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div><h4>Open hours</h4><p>Monday to Sunday · 8:00 AM to 7:00 PM</p></div>
-          </div>
+        <a class="c-item link reveal" href="tel:+251915797717">
+          <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg></span>
+          <div><h4>Call us</h4><p>091 579 7717 · 093 054 0573</p></div>
+        </a>
+        <a class="c-item link reveal d1" href="https://wa.me/251915797717?text=Hello%20S%26S%20Travel%21" target="_blank" rel="noopener">
+          <span class="cic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg></span>
+          <div><h4>WhatsApp</h4><p>+251 91 579 7717</p></div>
+        </a>
+        <a class="c-item link reveal d2" href="https://maps.app.goo.gl/4LyokebqoShu1Pkf8" target="_blank" rel="noopener">
+          <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+          <div><h4>Visit us</h4><p>Nudo Building, Somale Tera, 2nd floor No. 209, Addis Ababa</p></div>
+        </a>
+        <div class="c-item reveal d3">
+          <span class="cic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><h4>Open hours</h4><p>Monday to Sunday · 8:00 AM to 7:00 PM</p></div>
+        </div>
         </div>
 
         <div class="map-embed reveal d1">
