@@ -5,6 +5,9 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+// responsive srcset from an Unsplash url (swap the w= value) — same quality per device, far fewer bytes on phones
+const srcset = (url, widths) => widths.map((w) => `${url.replace(/([?&]w=)\d+/, `$1${w}`)} ${w}w`).join(', ');
+
 /* ---------- icons (only the ones used in JS-rendered markup) ---------- */
 const I = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>',
@@ -153,7 +156,8 @@ function initHeroRotator() {
       (d, i) => `
       <figure class="rot-slide${i === 0 ? ' active' : ''}" data-city="${d.city}"
               style="background:linear-gradient(135deg, ${d.grad[0]}, ${d.grad[1]})">
-        <img src="${d.img}" alt="" fetchpriority="${i === 0 ? 'high' : 'low'}"
+        <img src="${d.img}" srcset="${srcset(d.img, [640, 960, 1280, 1600, 2000])}" sizes="100vw"
+             alt="" decoding="async" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"'}
              onerror="this.style.display='none'">
       </figure>`
     )
@@ -186,13 +190,15 @@ function initHeroRotator() {
   }, 3000);
 }
 
-/* ---------- services: image-backed, continuous-loop showcase (no icons) ---------- */
+/* ---------- services: image-backed marquee (GPU transform, no per-frame JS) ---------- */
 function renderServices() {
   const grid = $('#services-scroller');
   if (!grid) return;
   const card = (s, i) => `
       <article class="svc-flow svc-slide">
-        <img class="svc-flow-img" src="${s.img}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}"
+        <img class="svc-flow-img" src="${s.img}" srcset="${srcset(s.img, [480, 640, 900, 1200])}"
+             sizes="(min-width: 720px) 380px, 82vw" alt="" decoding="async"
+             loading="${i === 0 ? 'eager' : 'lazy'}" fetchpriority="${i === 0 ? 'high' : 'low'}"
              onerror="this.style.display='none'">
         <span class="svc-flow-no">${String((i % homeServices.length) + 1).padStart(2, '0')}</span>
         <div class="svc-flow-body">
@@ -202,63 +208,8 @@ function renderServices() {
           </div>
         </div>
       </article>`;
-  // rendered twice so the auto-scroll can loop seamlessly
-  grid.innerHTML = [...homeServices, ...homeServices].map(card).join('');
-}
-
-/* ---------- services scroller: continuous loop + reacts to interaction ---------- */
-function initScroller() {
-  const track = $('#services-scroller');
-  if (!track) return;
-
-  const half = () => track.scrollWidth / 2; // one full set (content is duplicated)
-  // keep scrollLeft within the first copy so the loop is seamless either direction
-  const wrap = () => {
-    const h = half();
-    if (h <= 0) return;
-    if (track.scrollLeft >= h) track.scrollLeft -= h;
-    else if (track.scrollLeft < 0) track.scrollLeft += h;
-  };
-
-  const SPEED = 0.6; // px/frame, ~36px/s — a calm, normal pace
-  let paused = false;
-  let resumeTimer = null;
-  const pause = () => { paused = true; clearTimeout(resumeTimer); };
-  const resume = (delay = 1200) => {
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => { paused = false; }, delay);
-  };
-
-  const tick = () => {
-    if (!paused) {
-      track.scrollLeft += SPEED;
-      wrap();
-    }
-    requestAnimationFrame(tick);
-  };
-
-  // arrows nudge by one card and briefly pause
-  const step = () => {
-    const card = track.querySelector('.svc-slide');
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
-    return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-  };
-  const nudge = (dir) => { pause(); track.scrollBy({ left: dir * step(), behavior: 'smooth' }); resume(1600); };
-  const prev = $('#svc-prev');
-  const next = $('#svc-next');
-  if (prev) prev.addEventListener('click', () => nudge(-1));
-  if (next) next.addEventListener('click', () => nudge(1));
-
-  // react to the user: pause on hover/touch, pause briefly on manual scroll/wheel
-  track.addEventListener('pointerenter', pause);
-  track.addEventListener('pointerleave', () => resume(300));
-  track.addEventListener('pointerdown', pause);
-  track.addEventListener('wheel', () => { pause(); resume(1400); }, { passive: true });
-  track.addEventListener('touchstart', pause, { passive: true });
-  track.addEventListener('touchend', () => resume(1400), { passive: true });
-  track.addEventListener('scroll', wrap, { passive: true });
-
-  if (!reduceMotion) requestAnimationFrame(tick);
+  // duplicated once so the -50% transform loops seamlessly
+  grid.innerHTML = `<div class="svc-track">${[...homeServices, ...homeServices].map(card).join('')}</div>`;
 }
 
 /* ---------- airlines: single-line looping marquee (logo chip per airline) ---------- */
@@ -299,7 +250,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPhoneFloat();
   initHeroRotator();
   renderServices();
-  initScroller();
   renderAirlines();
   initReveal();
 });
