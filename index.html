@@ -79,14 +79,18 @@
   </section>
 
   <!-- ============ SERVICES : auto-rotating showcase ============ -->
-  <section class="section section-anchor" id="services" style="background:var(--bg-2);border-block:1px solid var(--border)">
+  <section class="section section-anchor svc-section" id="services">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow reveal">What we do</span>
         <h2 class="reveal d1">Everything your journey needs</h2>
       </div>
     </div>
-    <div class="svc-scroller" id="services-scroller"></div>
+    <div class="svc-wrap">
+      <button class="svc-arrow svc-arrow-prev" id="svc-prev" aria-label="Previous services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="svc-scroller" id="services-scroller"></div>
+      <button class="svc-arrow svc-arrow-next" id="svc-next" aria-label="Next services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
   </section>
 
   <!-- ============ ABOUT (two-photo background) ============ -->

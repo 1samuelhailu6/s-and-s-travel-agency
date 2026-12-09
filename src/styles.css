@@ -357,16 +357,31 @@ p { margin: 0; }
   .hero h1.hero-name { white-space: normal; font-size: clamp(2rem, 9vw, 2.6rem); }
 }
 
-@keyframes scrollx { to { transform: translateX(-50%); } }
-
-/* ---------- services showcase (GPU transform marquee) ---------- */
-.svc-scroller { overflow: hidden; padding: 0.4rem 0 1.4rem; }
-.svc-track {
-  display: flex; width: max-content; gap: 1.6rem; padding-inline: 1.3rem;
-  will-change: transform; animation: scrollx 60s linear infinite;
+/* ---------- services showcase (manual scroller: arrows on desktop, swipe on mobile) ---------- */
+.svc-section { background: linear-gradient(to bottom, #0b0416 0%, var(--bg-2) 190px); border-bottom: 1px solid var(--border); }
+.svc-wrap { position: relative; }
+.svc-scroller {
+  display: flex; gap: 1.6rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth;
+  padding: 0.4rem max(1.3rem, (100vw - var(--maxw)) / 2) 1.4rem;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-.svc-scroller:hover .svc-track { animation-play-state: paused; }
-.svc-slide { flex: 0 0 min(82vw, 380px); }
+.svc-scroller::-webkit-scrollbar { display: none; }
+.svc-slide { flex: 0 0 min(82vw, 380px); scroll-snap-align: start; }
+@media (min-width: 720px) { .svc-slide { flex-basis: 46%; } }
+@media (min-width: 1100px) { .svc-slide { flex-basis: 31%; } }
+/* carousel arrows over the cards — desktop only */
+.svc-arrow {
+  display: none; position: absolute; top: 50%; transform: translateY(-50%); z-index: 3;
+  width: 46px; height: 46px; border-radius: 50%; place-items: center;
+  background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(6px);
+  border: 1px solid var(--border-strong); color: var(--text); cursor: pointer;
+  box-shadow: var(--shadow-md); transition: border-color 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.svc-arrow svg { width: 22px; height: 22px; }
+.svc-arrow:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-50%) scale(1.07); }
+.svc-arrow-prev { left: clamp(0.4rem, 2vw, 1.4rem); }
+.svc-arrow-next { right: clamp(0.4rem, 2vw, 1.4rem); }
+@media (min-width: 721px) { .svc-arrow { display: grid; } }
 
 /* image-backed, auto-rotating service showcase */
 .svc-flow {
@@ -501,7 +516,6 @@ p { margin: 0; }
 /* ---------- single-page anchor scrolling + performance ---------- */
 .section-anchor { scroll-margin-top: calc(var(--header-h) + 8px); }
 /* promote only the continuously-animating layers to their own GPU layer */
-.marquee-track { will-change: transform; }
 .rot-slide { will-change: opacity; }
 .rot-slide.active img { will-change: transform; }
 .hero-bg, .rot-slide img { transform: translateZ(0); backface-visibility: hidden; }

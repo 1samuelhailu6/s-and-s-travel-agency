@@ -208,8 +208,27 @@ function renderServices() {
           </div>
         </div>
       </article>`;
-  // duplicated once so the -50% transform loops seamlessly
-  grid.innerHTML = `<div class="svc-track">${[...homeServices, ...homeServices].map(card).join('')}</div>`;
+  grid.innerHTML = homeServices.map(card).join('');
+}
+
+/* ---------- services nav: arrows (desktop) + a swipe hint (mobile) ---------- */
+function initServicesNav() {
+  const sc = $('#services-scroller');
+  if (!sc) return;
+  const step = () => {
+    const c = sc.querySelector('.svc-slide');
+    return c ? c.getBoundingClientRect().width + 26 : sc.clientWidth * 0.85;
+  };
+  $('#svc-prev')?.addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
+  $('#svc-next')?.addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
+
+  // mobile: nudge once so it's obvious the row scrolls sideways
+  if (!reduceMotion && matchMedia('(max-width: 820px)').matches) {
+    setTimeout(() => {
+      sc.scrollTo({ left: 56, behavior: 'smooth' });
+      setTimeout(() => sc.scrollTo({ left: 0, behavior: 'smooth' }), 650);
+    }, 900);
+  }
 }
 
 /* ---------- scroll reveal ---------- */
@@ -240,5 +259,6 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPhoneFloat();
   initHeroRotator();
   renderServices();
+  initServicesNav();
   initReveal();
 });
