@@ -43,8 +43,8 @@ function renderHeader() {
   host.className = 'site-header';
   host.innerHTML = `
     <nav class="nav" aria-label="Primary">
-      <a class="brand" href="#home" aria-label="S&S Travel Agency home">
-        <img class="brand-logo" src="/assets/logo.jpg" alt="S&S Travel Agency logo" width="42" height="42">
+      <a class="brand" href="#home" aria-label="S&S Travel Agent home">
+        <img class="brand-logo" src="/assets/logo.jpg" alt="S&S Travel Agent logo" width="42" height="42">
         <span>S&amp;S Travel<small>Addis Ababa</small></span>
       </a>
       <ul class="nav-links" id="navLinks">
@@ -127,7 +127,7 @@ function renderFooter() {
   host.className = 'site-footer';
   host.innerHTML = `
     <div class="container footer-grid3">
-      <p class="footer-copy">© ${new Date().getFullYear()} S&amp;S Travel Agency · Ethiopia</p>
+      <p class="footer-copy">© ${new Date().getFullYear()} S&amp;S Travel Agent · Ethiopia</p>
       <div class="socials">
         <a href="${biz.tiktok}" target="_blank" rel="noopener" aria-label="TikTok">${I.tiktok}</a>
         <a href="tel:${biz.phonePrimary.tel}" aria-label="Call">${I.phone}</a>
@@ -142,7 +142,7 @@ function renderPhoneFloat() {
   const a = document.createElement('a');
   a.className = 'phone-float';
   a.href = `tel:${biz.phonePrimary.tel}`;
-  a.setAttribute('aria-label', 'Call S&S Travel Agency');
+  a.setAttribute('aria-label', 'Call S&S Travel Agent');
   a.innerHTML = I.phone;
   document.body.appendChild(a);
 }

@@ -1,4 +1,4 @@
-// Content model for S&S Travel Agency.
+// Content model for S&S Travel Agent.
 // Destination images are hotlinked from Unsplash's CDN (license-clean, free to use).
 // Each has a gradient fallback so a failed image still renders as an intentional card.
 
@@ -115,7 +115,7 @@ export const services = [
     icon: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>'),
   },
   {
-    title: 'Ticket Changes & Refunds',
+    title: 'Ticket Exchange & Refunds',
     img: SIMG('1454496406107-dc34337da8d6'),
     desc: 'Date changes, rebooking and refunds handled quickly, so plans can shift without stress.',
     icon: svg('<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/>'),
@@ -147,7 +147,7 @@ export const services = [
 export const homeServices = [
   services[0], // International Flight Tickets
   services[1], // Domestic Flights
-  services[2], // Ticket Changes & Refunds
+  services[2], // Ticket Exchange & Refunds
   services[3], // Visa Assistance
   {
     title: 'Mecca Travel',
@@ -167,9 +167,9 @@ export const homeServices = [
 ];
 
 export const business = {
-  name: 'S&S Travel Agency',
+  name: 'S&S Travel Agent',
   slogan: 'Your connection to your favorite destination.',
-  category: 'Airline Ticket Agency',
+  category: 'Airline Ticket Agent',
   city: 'Addis Ababa, Ethiopia',
   rating: '5.0',
   reviews: '9',
