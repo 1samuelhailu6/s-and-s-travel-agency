@@ -215,24 +215,38 @@ function renderServices() {
 function initServicesNav() {
   const sc = $('#services-scroller');
   if (!sc) return;
-  const step = () => {
+  const metrics = () => {
     const c = sc.querySelector('.svc-slide');
-    return c ? c.getBoundingClientRect().width + 26 : sc.clientWidth * 0.85;
+    const gap = parseFloat(getComputedStyle(sc).columnGap) || 26;
+    const w = c ? c.getBoundingClientRect().width : sc.clientWidth * 0.85;
+    return { step: w + gap, max: sc.scrollWidth - sc.clientWidth };
   };
-  $('#svc-prev')?.addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
-  $('#svc-next')?.addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
+  // snap to the nearest card at a projected position, then glide there
+  const landAt = (pos) => {
+    const { step, max } = metrics();
+    sc.scrollTo({ left: Math.max(0, Math.min(max, Math.round(pos / step) * step)), behavior: 'smooth' });
+  };
+  $('#svc-prev')?.addEventListener('click', () => landAt(sc.scrollLeft - metrics().step));
+  $('#svc-next')?.addEventListener('click', () => landAt(sc.scrollLeft + metrics().step));
 
-  // click-drag to scroll (mouse only; touch already has native momentum)
-  let down = false, startX = 0, startLeft = 0;
+  // click-drag + fling (mouse only; touch keeps native momentum)
+  let down = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, vel = 0;
   sc.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
-    down = true; startX = e.clientX; startLeft = sc.scrollLeft;
+    down = true; startX = lastX = e.clientX; startLeft = sc.scrollLeft; lastT = performance.now(); vel = 0;
     sc.setPointerCapture(e.pointerId); sc.classList.add('dragging');
   });
   sc.addEventListener('pointermove', (e) => {
-    if (down) sc.scrollLeft = startLeft - (e.clientX - startX);
+    if (!down) return;
+    sc.scrollLeft = startLeft - (e.clientX - startX);
+    const now = performance.now(), dt = now - lastT;
+    if (dt > 0) { vel = -(e.clientX - lastX) / dt; lastX = e.clientX; lastT = now; } // scroll px/ms
   });
-  const endDrag = () => { down = false; sc.classList.remove('dragging'); };
+  const endDrag = () => {
+    if (!down) return;
+    down = false; sc.classList.remove('dragging');
+    landAt(sc.scrollLeft + vel * 160); // predict ~160ms of coasting, then snap to a card
+  };
   sc.addEventListener('pointerup', endDrag);
   sc.addEventListener('pointercancel', endDrag);
 
