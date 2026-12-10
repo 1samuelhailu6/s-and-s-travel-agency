@@ -215,21 +215,29 @@ function renderServices() {
 function initServicesNav() {
   const sc = $('#services-scroller');
   if (!sc) return;
-  const metrics = () => {
+  const step = () => {
     const c = sc.querySelector('.svc-slide');
     const gap = parseFloat(getComputedStyle(sc).columnGap) || 26;
-    const w = c ? c.getBoundingClientRect().width : sc.clientWidth * 0.85;
-    return { step: w + gap, max: sc.scrollWidth - sc.clientWidth };
+    return (c ? c.getBoundingClientRect().width : sc.clientWidth * 0.85) + gap;
   };
-  // snap to the nearest card at a projected position, then glide there
-  const landAt = (pos) => {
-    const { step, max } = metrics();
-    sc.scrollTo({ left: Math.max(0, Math.min(max, Math.round(pos / step) * step)), behavior: 'smooth' });
+  // scrollLeft that left-aligns each card (accounts for the scroller's left padding)
+  const cardPositions = () => {
+    const pad = parseFloat(getComputedStyle(sc).paddingLeft) || 0;
+    const base = sc.getBoundingClientRect().left;
+    return $$('.svc-slide', sc).map((c) => sc.scrollLeft + c.getBoundingClientRect().left - base - pad);
   };
-  $('#svc-prev')?.addEventListener('click', () => landAt(sc.scrollLeft - metrics().step));
-  $('#svc-next')?.addEventListener('click', () => landAt(sc.scrollLeft + metrics().step));
+  // snap to the nearest card to a projected position, then glide there
+  const land = (pos) => {
+    const max = sc.scrollWidth - sc.clientWidth;
+    const pts = cardPositions();
+    const target = Math.max(0, Math.min(max, pts.reduce((a, b) => (Math.abs(b - pos) < Math.abs(a - pos) ? b : a), pts[0])));
+    if (Math.abs(target - sc.scrollLeft) < 2) return; // already aligned → no jitter loop
+    sc.scrollTo({ left: target, behavior: 'smooth' });
+  };
+  $('#svc-prev')?.addEventListener('click', () => land(sc.scrollLeft - step()));
+  $('#svc-next')?.addEventListener('click', () => land(sc.scrollLeft + step()));
 
-  // click-drag + fling (mouse only; touch keeps native momentum)
+  // click-drag + fling (mouse); touch keeps native momentum
   let down = false, startX = 0, startLeft = 0, lastX = 0, lastT = 0, vel = 0;
   sc.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -245,10 +253,18 @@ function initServicesNav() {
   const endDrag = () => {
     if (!down) return;
     down = false; sc.classList.remove('dragging');
-    landAt(sc.scrollLeft + vel * 160); // predict ~160ms of coasting, then snap to a card
+    land(sc.scrollLeft + vel * 160); // predict ~160ms of coasting, then snap to a card
   };
   sc.addEventListener('pointerup', endDrag);
   sc.addEventListener('pointercancel', endDrag);
+
+  // settle on a card whenever scrolling stops (touch momentum, trackpad, wheel)
+  let settleT;
+  sc.addEventListener('scroll', () => {
+    if (down) return;
+    clearTimeout(settleT);
+    settleT = setTimeout(() => { if (!down) land(sc.scrollLeft); }, 110);
+  }, { passive: true });
 
   // mobile: nudge once so it's obvious the row scrolls sideways
   if (!reduceMotion && matchMedia('(max-width: 820px)').matches) {
