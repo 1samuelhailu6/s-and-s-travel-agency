@@ -361,12 +361,15 @@ p { margin: 0; }
 .svc-section { background: linear-gradient(to bottom, #0b0416 0%, var(--bg-2) 190px); border-bottom: 1px solid var(--border); }
 .svc-wrap { position: relative; }
 .svc-scroller {
-  display: flex; gap: 1.6rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth;
+  display: flex; gap: 1.6rem; overflow-x: auto; cursor: grab;
   padding: 0.4rem max(1.3rem, (100vw - var(--maxw)) / 2) 1.4rem;
-  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
 }
+.svc-scroller.dragging { cursor: grabbing; user-select: none; }
+/* don't let images start their own drag / steal the pointer while grab-scrolling */
+.svc-scroller img { -webkit-user-drag: none; user-select: none; }
 .svc-scroller::-webkit-scrollbar { display: none; }
-.svc-slide { flex: 0 0 min(82vw, 380px); scroll-snap-align: start; }
+.svc-slide { flex: 0 0 min(82vw, 380px); }
 @media (min-width: 720px) { .svc-slide { flex-basis: 46%; } }
 @media (min-width: 1100px) { .svc-slide { flex-basis: 31%; } }
 /* carousel arrows over the cards — desktop only */

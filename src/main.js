@@ -222,6 +222,20 @@ function initServicesNav() {
   $('#svc-prev')?.addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
   $('#svc-next')?.addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
 
+  // click-drag to scroll (mouse only; touch already has native momentum)
+  let down = false, startX = 0, startLeft = 0;
+  sc.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    down = true; startX = e.clientX; startLeft = sc.scrollLeft;
+    sc.setPointerCapture(e.pointerId); sc.classList.add('dragging');
+  });
+  sc.addEventListener('pointermove', (e) => {
+    if (down) sc.scrollLeft = startLeft - (e.clientX - startX);
+  });
+  const endDrag = () => { down = false; sc.classList.remove('dragging'); };
+  sc.addEventListener('pointerup', endDrag);
+  sc.addEventListener('pointercancel', endDrag);
+
   // mobile: nudge once so it's obvious the row scrolls sideways
   if (!reduceMotion && matchMedia('(max-width: 820px)').matches) {
     setTimeout(() => {
